@@ -5,7 +5,7 @@
 ## crm-workflows
 
 **Role:** Owns the CRM's automation: inventory, re-enrollment risk, cleanup, and building new workflows.
-**Tier:** builds through the automation API after approval, always disabled; enables only after a second approval · **Model:** Opus: workflow JSON and re-enrollment mistakes are hard to undo.
+**Model:** Opus: workflow JSON and re-enrollment mistakes are hard to undo.
 
 | Job | How |
 |---|---|
@@ -20,7 +20,7 @@
 ## crm-email-flows
 
 **Role:** Who gets which email, in which language, from which flow.
-**Tier:** T0. Writes no copy and creates no emails. Sending is T3 · **Model:** Sonnet.
+**Model:** Sonnet.
 
 - Maps every automated email series and the workflows that send it: no-show series, trial flows, reminders.
 - Checks language routing (which field each send branches on), sender and subscription type, and finds broken or wrong-language sends.
@@ -29,7 +29,7 @@
 ## crm-email-analytics
 
 **Role:** Email performance and deliverability.
-**Tier:** T0 · **Model:** Sonnet, low effort: the metrics are defined and the rules are in the prompt.
+**Model:** Sonnet, low effort: the metrics are defined and the rules are in the prompt.
 
 - Sends, deliveries, opens (with a warning about privacy-protected opens), clicks, replies, bounces, unsubscribes and spam reports, per email, series, language and cohort, against the previous period.
 - Produces the weekly email numbers that the marketing weekly report reads.

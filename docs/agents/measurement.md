@@ -5,7 +5,7 @@
 ## crm-reporting
 
 **Role:** Measures the CRM: counts, cohorts, lifecycle and pipeline scans, deal and meeting audits, the weekly management report, sales cycle tables, saved reports and dashboards.
-**Tier:** T0; creates saved reports only after approval · **Model:** Sonnet.
+**Model:** Sonnet.
 
 - Uses defined cohorts, such as the real inbound cohort, which excludes imports, manual entries and integration-created records.
 - Knows the traps of the CRM query layer: cross-object filters that are silently ignored, limits that apply per group, and source fields that are unreliable for attribution.
@@ -14,7 +14,7 @@
 ## crm-qa-verifier
 
 **Role:** The second pair of eyes. Checks every batch, and headline report numbers on request, before the human sees them.
-**Tier:** T0. It never edits a batch · **Model:** Opus, medium effort. A different model from the producers gives an independent view.
+**Model:** Opus, medium effort. A different model from the producers gives an independent view.
 **Triggered by:** the orchestrator, for every batch before G1.
 
 ### Inputs → Outputs

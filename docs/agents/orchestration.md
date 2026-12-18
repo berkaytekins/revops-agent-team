@@ -5,7 +5,7 @@
 ## crm-orchestrator
 
 **Role:** Turns requests and the queue into briefs for the specialists, sequences them, holds the approval gates and reports back.
-**Tier:** none. It has no CRM tools · **Model:** Opus, high effort: splitting and sequencing work is where a wrong call costs the most.
+**Model:** Opus, high effort: splitting and sequencing work is where a wrong call costs the most.
 **Triggered by:** the human, in an interactive session.
 
 ### Inputs → Outputs
@@ -21,12 +21,12 @@
 6. **Close.** Update the queue item, brief the changelog, report.
 
 ### Never
-Queries the CRM, runs a script, analyzes data, edits a file, writes to the queue or changelog, sends a batch without QA and G1, or gives any agent a T3 action.
+Queries the CRM, runs a script, analyzes data, edits a file, writes to the queue or changelog, sends a batch without QA and G1, or gives any agent a human-only action.
 
 ## crm-todo
 
 **Role:** The intake desk. Every request or bug from sales, customer success, product or the business team starts here.
-**Tier:** T0 in the CRM; writes queue items only · **Model:** Sonnet: the first investigation needs judgment, and the team reads the result.
+**Model:** Sonnet: the first investigation needs judgment, and the team reads the result.
 **Triggered by:** the orchestrator, in four modes: `intake`, `update`, `list`, `import`.
 
 ### Inputs → Outputs
@@ -45,7 +45,7 @@ The orchestrator, which runs the work, then calls `crm-todo` again in `update` m
 ## crm-changelog
 
 **Role:** Writes delivered CRM work into the team changelog, in the page's existing weekly format.
-**Tier:** writes inside the weekly sections of one changelog page, nothing else · **Model:** Sonnet, low effort: short text that follows a fixed pattern.
+**Model:** Sonnet, low effort: short text that follows a fixed pattern.
 **Triggered by:** the orchestrator after delivered work, and on Fridays for the weekly close.
 
 ### Decision logic

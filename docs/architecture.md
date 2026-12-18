@@ -53,7 +53,7 @@ sequenceDiagram
 One CSV per proposal, named `<date>-<agent>-<topic>.csv`:
 
 ```
-object,record_id,property,before,after,reason,source,tier,approved
+object,record_id,property,before,after,reason,source,approved
 ```
 
 - Record IDs only. No names, emails or phone numbers.
@@ -119,7 +119,7 @@ Clear boundaries stop two agents from doing the same job in different ways.
 ## Failure handling
 
 - **Return contract.** Every agent ends with the same block (task, result, findings, batch, human work, needs decision, next agent, evidence). A return that misses a field or cites no evidence is sent back to the same agent with what is missing. The orchestrator never fixes it itself.
-- **Stop early.** A count that moves more than 50% against the last log, empty or failing queries, a job that needs T3 or another agent's surface, or a record last written by the product sync: the agent stops and says why.
+- **Stop early.** A count that moves more than 50% against the last log, empty or failing queries, a job that needs a human-only action or another agent's surface, or a record last written by the product sync: the agent stops and says why.
 - **Drift.** The writer skips rows whose live value changed. Above 5% drift in the dry run, it stops before writing anything.
 - **Verification.** After writing, the writer re-reads a sample. One hour later the integrations agent re-reads the values to catch silent reverts.
 - **Rollback.** Every row keeps its before value, so a batch can be applied in reverse.

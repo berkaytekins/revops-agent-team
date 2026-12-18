@@ -7,7 +7,7 @@ Three agents that watch where data comes from. Most data problems start at the s
 ## crm-integrations
 
 **Role:** Watches every system that writes into the CRM: the product's app sync, internal helper apps, telephony, marketplace orders, messaging.
-**Tier:** T0. It proposes nothing to write · **Model:** Sonnet, high effort: reading property history to work out who wrote a value needs care.
+**Model:** Sonnet, high effort: reading property history to work out who wrote a value needs care.
 
 Keeps a registry with one row per writer: what it writes, whether it creates records, its normal volume, the last write seen and known issues.
 
@@ -24,7 +24,7 @@ When an integration is the cause, the fix belongs to its owner, so it goes to th
 ## crm-forms
 
 **Role:** The form inventory.
-**Tier:** T0. Form edits are proposals; publishing is T3 · **Model:** Sonnet.
+**Model:** Sonnet.
 
 - For every form: fields, hidden fields, required fields, consent text, language and which property each field writes.
 - Maps which workflows each form triggers.
@@ -33,7 +33,7 @@ When an integration is the cause, the fix belongs to its owner, so it goes to th
 ## crm-product-data
 
 **Role:** Owns the data contract between the product and the CRM.
-**Tier:** T0 · **Model:** Opus: identity matching and account hierarchy rules are easy to get subtly wrong.
+**Model:** Opus: identity matching and account hierarchy rules are easy to get subtly wrong.
 
 - Writes the specs for subscription and plan fields, access statuses, product usage signals, marketplace orders (deal plus line items) and the identity keys that tie a CRM record to a product account.
 - Defines the head office and partner model for accounts with several locations.

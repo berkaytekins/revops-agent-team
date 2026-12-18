@@ -7,7 +7,7 @@ The two agents that change things. Both do exactly what their brief says and not
 ## crm-batch-writer
 
 **Role:** The only agent that writes CRM records. Applies one approved batch, logs every write and verifies the result.
-**Tier:** executes T1 and T2 rows from an approved batch; writes nothing outside it · **Model:** Sonnet, low effort: a script does the work, the agent checks the preconditions and the result.
+**Model:** Sonnet, low effort: a script does the work, the agent checks the preconditions and the result.
 **Triggered by:** the orchestrator, after QA and G1.
 
 ### Preconditions (all must hold, otherwise it stops)
@@ -30,7 +30,7 @@ Writes a row that is not approved, changes an `after` value, retries a failed ro
 ## crm-ui-operator
 
 **Role:** The fallback for what the APIs cannot do: reading and pausing workflows the API cannot see, chat app actions inside workflows, form settings, property history, required and read-only field settings.
-**Tier:** does exactly the briefed steps; never deletes or merges · **Model:** Sonnet, low effort.
+**Model:** Sonnet, low effort.
 **Triggered by:** the orchestrator, with step-by-step instructions.
 
 - Drives a headless browser worker. Only one browser job runs at a time.

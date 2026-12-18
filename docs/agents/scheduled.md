@@ -1,13 +1,13 @@
 # Scheduled operations
 
-Two agents that run on their own schedule. Both are in a staged rollout: shadow mode first, then writes to their own fields, notes and tasks.
+Two agents that run on their own schedule. Both earn their write access: shadow mode first, then writes to their own fields, notes and tasks.
 
 [Back to the team](../../README.md#the-agents)
 
 ## crm-lead-triage
 
 **Role:** Classifies every new inbound contact within the hour and suggests a disqualification reason for sales to confirm.
-**Tier:** shadow (run log only), then T1 on its own `ai_triage_*` fields · **Model:** Haiku: frequent, high-volume classification. If agreement in shadow mode stays low, it moves up to Sonnet.
+**Model:** Haiku: frequent, high-volume classification. If agreement in shadow mode stays low, it moves up to Sonnet.
 **Triggered by:** hourly, or the orchestrator.
 
 ### Inputs → Outputs
@@ -26,7 +26,7 @@ Two weeks or more in shadow, with every classification logged next to what sales
 ## crm-meetings
 
 **Role:** Prepares reps for meetings and keeps meeting records honest.
-**Tier:** shadow (run log only), then T1 notes and tasks · **Model:** Sonnet: reps read the brief, so quality is visible.
+**Model:** Sonnet: reps read the brief, so quality is visible.
 **Triggered by:** every two hours for briefs, daily for no-shows and outcomes.
 
 | Job | What it does |
